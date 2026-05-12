@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Match Matrimony - Find Your Life Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #e74c8c;
+            --secondary-color: #8b5fbf;
+            --accent-color: #ffc857;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #fff5f7 0%, #f5f7ff 100%);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        /* Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav button, nav a {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        nav button:hover, nav a:hover {
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .dark-mode-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(231, 76, 140, 0.1), rgba(139, 95, 191, 0.1));
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(231, 76, 140, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 140, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .stat-card {
+            background: #16213e;
+            color: #e0e0e0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(231, 76, 140, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .form-container {
+            background: #16213e;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        body.dark-mode label {
+            color: #e0e0e0;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--text-dark);
+        }
+
+        body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+            background: #0f3460;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(231, 76, 140, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Profile Cards */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .profile-card {
+            background: #16213e;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(231, 76, 140, 0.3);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-age {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .profile-body {
+            padding: 1.5rem;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .profile-info {
+            color: #b0b0b0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-bio {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .profile-bio {
+            color: #b0b0b0;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+        }
+
+        .btn-info {
+            background: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .btn-info:hover {
+            background: #ffb800;
+        }
+
+        .shortlisted {
+            background: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        /* Search Section */
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode .search-filters {
+            background: #16213e;
+        }
+
+        /* Match Compatibility */
+        .compatibility-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .match-selector {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode .match-selector {
+            background: #16213e;
+        }
+
+        .compatibility-result {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .compatibility-result.active {
+            display: block;
+        }
+
+        .compatibility-score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .compatibility-reasons {
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .reason-item {
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .testimonial {
+            background: #16213e;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(231, 76, 140, 0.2);
+        }
+
+        .testimonial-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .testimonial-text {
+            color: #b0b0b0;
+        }
+
+        .testimonial-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Safety Tips */
+        .safety-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .safety-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode .safety-card {
+            background: #16213e;
+        }
+
+        .safety-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .safety-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark-mode .modal-content {
+            background: #16213e;
+            color: #e0e0e0;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .close-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Messages */
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .message.active {
+            display: block;
+        }
+
+        .success-message {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+            border: 2px solid var(--success-color);
+        }
+
+        .error-message {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: 2px solid #f44336;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 140, 0.4);
+        }
+
+        .back-to-top.active {
+            display: block;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(231, 76, 140, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .safety-tips {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .search-filters {
+                grid-template-columns: 1fr;
+            }
+
+            .compatibility-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">💕 Perfect Match</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#search">Search</a></li>
+                    <li><a href="#compatibility">Match</a></li>
+                    <li><a href="#testimonials">Stories</a></li>
+                    <li><a href="#safety">Safety</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Perfect Match Matrimony 💑</h1>
+        <p>Find your life partner with our comprehensive matrimonial platform. Trust, Safety, and True Connections.</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="scrollToSection('#search')">🔍 Search Partner</button>
+            <button class="btn btn-secondary" onclick="openModal('registerModal')">📝 Register Profile</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">50,000+</div>
+                <div class="stat-text">Active Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-text">Success Stories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <div class="stat-text">Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-text">Customer Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            <h2>Register Your Profile</h2>
+            <form id="registrationForm" onsubmit="submitRegistration(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" id="age" min="18" max="80" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Religion *</label>
+                    <select id="religion" required>
+                        <option value="">Select Religion</option>
+                        <option value="Hindu">Hindu</option>
+                        <option value="Muslim">Muslim</option>
+                        <option value="Christian">Christian</option>
+                        <option value="Sikh">Sikh</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Caste/Community</label>
+                    <input type="text" id="caste">
+                </div>
+                <div class="form-group">
+                    <label>Education *</label>
+                    <select id="education" required>
+                        <option value="">Select Education</option>
+                        <option value="High School">High School</option>
+                        <option value="Bachelor">Bachelor's Degree</option>
+                        <option value="Master">Master's Degree</option>
+                        <option value="PhD">PhD</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Profession *</label>
+                    <input type="text" id="profession" required>
+                </div>
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="location" required>
+                </div>
+                <div class="form-group">
+                    <label>Annual Income</label>
+                    <select id="income">
+                        <option value="">Select Income Range</option>
+                        <option value="Below 5 Lakh">Below 5 Lakh</option>
+                        <option value="5-10 Lakh">5-10 Lakh</option>
+                        <option value="10-20 Lakh">10-20 Lakh</option>
+                        <option value="20-50 Lakh">20-50 Lakh</option>
+                        <option value="Above 50 Lakh">Above 50 Lakh</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>About Me</label>
+                    <textarea id="aboutMe" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Partner Preferences</label>
+                    <textarea id="preferences" placeholder="What are you looking for in a partner..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">✓ Submit Profile</button>
+                <div id="registrationMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Partners Section -->
+    <section id="search" class="container">
+        <h2>🔍 Find Your Perfect Match</h2>
+        <div class="search-filters">
+            <div class="form-group">
+                <label>Age Range</label>
+                <input type="number" id="minAge" placeholder="Min Age" min="18" value="20">
+                <input type="number" id="maxAge" placeholder="Max Age" max="80" value="35">
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="filterGender">
+                    <option value="">All</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Religion</label>
+                <select id="filterReligion">
+                    <option value="">All</option>
+                    <option value="Hindu">Hindu</option>
+                    <option value="Muslim">Muslim</option>
+                    <option value="Christian">Christian</option>
+                    <option value="Sikh">Sikh</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="filterLocation" placeholder="City/State">
+            </div>
+            <div class="form-group">
+                <label>Profession</label>
+                <input type="text" id="filterProfession" placeholder="Job Title">
+            </div>
+            <button class="btn btn-primary" onclick="filterProfiles()" style="height: 45px; align-self: flex-end;">🔎 Filter</button>
+        </div>
+
+        <div id="profilesContainer" class="profiles-grid"></div>
+        <div id="noResults" class="message error-message" style="text-align: center; margin-top: 2rem;">No profiles found matching your criteria.</div>
+    </section>
+
+    <!-- Match Compatibility Section -->
+    <section id="compatibility" class="container">
+        <h2>💕 Check Compatibility</h2>
+        <div class="compatibility-container">
+            <div class="match-selector">
+                <label>Select First Profile</label>
+                <select id="profile1" onchange="updateCompatibility()">
+                    <option value="">Choose a profile...</option>
+                </select>
+            </div>
+            <div class="match-selector">
+                <label>Select Second Profile</label>
+                <select id="profile2" onchange="updateCompatibility()">
+                    <option value="">Choose a profile...</option>
+                </select>
+            </div>
+        </div>
+        <div id="compatibilityResult" class="compatibility-result">
+            <div class="compatibility-score" id="compatibilityScore">0%</div>
+            <p>Compatibility Score</p>
+            <div class="compatibility-reasons" id="compatibilityReasons"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="container">
+        <h2>❤️ Success Stories</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="testimonial-image">👰</div>
+                <p class="testimonial-text">"I never thought I would find someone so perfect. Perfect Match helped me find my soulmate!"</p>
+                <div class="testimonial-name">Priya & Rajesh</div>
+                <div style="font-size: 0.9rem; color: var(--text-light);">Married in 2023</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-image">💒</div>
+                <p class="testimonial-text">"The platform is user-friendly and the matching algorithm is excellent. Highly recommended!"</p>
+                <div class="testimonial-name">Anjali & Vikram</div>
+                <div style="font-size: 0.9rem; color: var(--text-light);">Married in 2024</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-image">🎉</div>
+                <p class="testimonial-text">"Finally found my perfect match after a long search. Thank you Perfect Match!"</p>
+                <div class="testimonial-name">Neha & Arjun</div>
+                <div style="font-size: 0.9rem; color: var(--text-light);">Married in 2024</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-image">💍</div>
+                <p class="testimonial-text">"Best decision ever. The support team was amazing throughout the process!"</p>
+                <div class="testimonial-name">Simran & Aditya</div>
+                <div style="font-size: 0.9rem; color: var(--text-light);">Married in 2024</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips Section -->
+    <section id="safety" class="container">
+        <h2>🛡️ Safety Tips</h2>
+        <div class="safety-tips">
+            <div class="safety-card">
+                <div class="safety-icon">✓</div>
+                <h3>Verify Profile Details</h3>
+                <p>Always verify the authenticity of profiles before proceeding. Ask for references and conduct background checks with trusted sources.</p>
+            </div>
+            <div class="safety-card">
+                <div class="safety-icon">🔐</div>
+                <h3>Protect Financial Information</h3>
+                <p>Never share your bank account details, credit card information, or financial passwords with anyone online.</p>
+            </div>
+            <div class="safety-card">
+                <div class="safety-icon">📍</div>
+                <h3>Meet in Public Places</h3>
+                <p>Always meet your potential partner in safe, public locations like cafes or parks. Inform a trusted friend about your meeting.</p>
+            </div>
+            <div class="safety-card">
+                <div class="safety-icon">👨‍👩‍👧</div>
+                <h3>Involve Your Family</h3>
+                <p>Keep your family informed about your matrimonial activities. Involve trusted family members before making final decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <h2>📞 Get In Touch</h2>
+        <div class="form-container">
+            <form id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea id="contactMessage" required placeholder="Your message here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">📧 Send Message</button>
+                <div id="contactMessage" class="message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Perfect Match Matrimony. All rights reserved. | Safe, Secure & Trusted</p>
+        <p>💕 Bringing hearts together, building families forever</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">⬆️</button>
+
+    <script>
+        // Sample matrimonial profiles data
+        const profiles = [
+            {
+                id: 1,
+                name: "Priya Sharma",
+                age: 28,
+                gender: "Female",
+                profession: "Software Engineer",
+                location: "Bangalore",
+                education: "Bachelor",
+                religion: "Hindu",
+                bio: "Love reading, yoga, and traveling. Looking for a caring partner.",
+                image: "👩‍💼"
+            },
+            {
+                id: 2,
+                name: "Anjali Patel",
+                age: 26,
+                gender: "Female",
+                profession: "Accountant",
+                location: "Mumbai",
+                education: "Bachelor",
+                religion: "Hindu",
+                bio: "Passionate about finance and cooking. Values family.",
+                image: "👩‍💻"
+            },
+            {
+                id: 3,
+                name: "Neha Gupta",
+                age: 27,
+                gender: "Female",
+                profession: "Teacher",
+                location: "Delhi",
+                education: "Master",
+                religion: "Hindu",
+                bio: "Dedicated educator with a love for learning and growth.",
+                image: "👩‍🏫"
+            },
+            {
+                id: 4,
+                name: "Simran Kapoor",
+                age: 25,
+                gender: "Female",
+                profession: "Designer",
+                location: "Pune",
+                education: "Bachelor",
+                religion: "Sikh",
+                bio: "Creative mind with an eye for aesthetics. Loves art.",
+                image: "🎨"
+            },
+            {
+                id: 5,
+                name: "Ritika Singh",
+                age: 29,
+                gender: "Female",
+                profession: "Doctor",
+                location: "Hyderabad",
+                education: "Master",
+                religion: "Hindu",
+                bio: "Healthcare professional with a passion for helping others.",
+                image: "👩‍⚕️"
+            },
+            {
+                id: 6,
+                name: "Pooja Verma",
+                age: 26,
+                gender: "Female",
+                profession: "Lawyer",
+                location: "Chennai",
+                education: "Master",
+                religion: "Christian",
+                bio: "Strong-willed professional seeking meaningful connection.",
+                image: "👩‍⚖️"
+            },
+            {
+                id: 7,
+                name: "Rajesh Kumar",
+                age: 30,
+                gender: "Male",
+                profession: "Software Engineer",
+                location: "Bangalore",
+                education: "Bachelor",
+                religion: "Hindu",
+                bio: "Tech enthusiast, sports lover. Looking for a genuine connection.",
+                image: "👨‍💻"
+            },
+            {
+                id: 8,
+                name: "Vikram Patel",
+                age: 28,
+                gender: "Male",
+                profession: "Accountant",
+                location: "Mumbai",
+                education: "Bachelor",
+                religion: "Hindu",
+                bio: "Responsible professional with traditional values.",
+                image: "👨‍💼"
+            },
+            {
+                id: 9,
+                name: "Arjun Singh",
+                age: 32,
+                gender: "Male",
+                profession: "Manager",
+                location: "Delhi",
+                education: "Master",
+                religion: "Sikh",
+                bio: "Ambitious professional seeking life partner for family.",
+                image: "👨‍💼"
+            },
+            {
+                id: 10,
+                name: "Aditya Sharma",
+                age: 27,
+                gender: "Male",
+                profession: "Entrepreneur",
+                location: "Pune",
+                education: "Bachelor",
+                religion: "Hindu",
+                bio: "Business-minded with a passion for innovation.",
+                image: "💼"
+            },
+            {
+                id: 11,
+                name: "Akshay Reddy",
+                age: 29,
+                gender: "Male",
+                profession: "Doctor",
+                location: "Hyderabad",
+                education: "Master",
+                religion: "Hindu",
+                bio: "Compassionate healthcare professional seeking meaningful relationship.",
+                image: "👨‍⚕️"
+            },
+            {
+                id: 12,
+                name: "Rohit Kapoor",
+                age: 31,
+                gender: "Male",
+                profession: "Lawyer",
+                location: "Chennai",
+                education: "Master",
+                religion: "Christian",
+                bio: "Legal professional with strong family values.",
+                image: "👨‍⚖️"
+            }
+        ];
+
+        let shortlistedProfiles = new Set();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProfiles(profiles);
+            populateCompatibilitySelects();
+            setupScrollListener();
+        });
+
+        // Display profiles
+        function displayProfiles(profilesToShow) {
+            const container = document.getElementById('profilesContainer');
+            const noResults = document.getElementById('noResults');
+
+            container.innerHTML = '';
+
+            if (profilesToShow.length === 0) {
+                noResults.classList.add('active');
+                return;
+            }
+
+            noResults.classList.remove('active');
+
+            profilesToShow.forEach(profile => {
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                    <div class="profile-header">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">${profile.image}</div>
+                        <div class="profile-name">${profile.name}</div>
+                        <div class="profile-age">${profile.age} years</div>
+                    </div>
+                    <div class="profile-body">
+                        <div class="profile-info">
+                            <div class="info-item">💼 ${profile.profession}</div>
+                            <div class="info-item">📍 ${profile.location}</div>
+                            <div class="info-item">🎓 ${profile.education}</div>
+                            <div class="info-item">🙏 ${profile.religion}</div>
+                        </div>
+                        <div class="profile-bio">"${profile.bio}"</div>
+                        <div class="profile-actions">
+                            <button class="btn btn-small btn-info" onclick="viewProfile(${profile.id})">👁️ View Profile</button>
+                            <button class="btn btn-small btn-success shortlist-btn" onclick="toggleShortlist(${profile.id}, this)" data-profile-id="${profile.id}">
+                                ${shortlistedProfiles.has(profile.id) ? '❤️ Shortlisted' : '🤍 Shortlist'}
+                            </button>
+                            <button class="btn btn-small btn-primary" onclick="sendInterest(${profile.id})">💌 Interest</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+
+                // Update button state
+                if (shortlistedProfiles.has(profile.id)) {
+                    card.querySelector('.shortlist-btn').classList.add('shortlisted');
+                }
+            });
+        }
+
+        // Filter profiles
+        function filterProfiles() {
+            const minAge = parseInt(document.getElementById('minAge').value) || 0;
+            const maxAge = parseInt(document.getElementById('maxAge').value) || 100;
+            const gender = document.getElementById('filterGender').value;
+            const religion = document.getElementById('filterReligion').value;
+            const location = document.getElementById('filterLocation').value.toLowerCase();
+            const profession = document.getElementById('filterProfession').value.toLowerCase();
+
+            const filtered = profiles.filter(profile => {
+                return profile.age >= minAge &&
+                       profile.age <= maxAge &&
+                       (!gender || profile.gender === gender) &&
+                       (!religion || profile.religion === religion) &&
+                       (!location || profile.location.toLowerCase().includes(location)) &&
+                       (!profession || profile.profession.toLowerCase().includes(profession));
+            });
+
+            displayProfiles(filtered);
+        }
+
+        // View profile
+        function viewProfile(id) {
+            const profile = profiles.find(p => p.id === id);
+            alert(`📋 ${profile.name}\n\nAge: ${profile.age}\nProfession: ${profile.profession}\nLocation: ${profile.location}\n\nBio: ${profile.bio}`);
+        }
+
+        // Toggle shortlist
+        function toggleShortlist(id, button) {
+            if (shortlistedProfiles.has(id)) {
+                shortlistedProfiles.delete(id);
+                button.textContent = '🤍 Shortlist';
+                button.classList.remove('shortlisted');
+            } else {
+                shortlistedProfiles.add(id);
+                button.textContent = '❤️ Shortlisted';
+                button.classList.add('shortlisted');
+                alert('✓ Profile added to your shortlist!');
+            }
+        }
+
+        // Send interest
+        function sendInterest(id) {
+            const profile = profiles.find(p => p.id === id);
+            alert(`💌 Interest sent to ${profile.name}!\n\nWe'll notify them about your interest.`);
+        }
+
+        // Populate compatibility selects
+        function populateCompatibilitySelects() {
+            const select1 = document.getElementById('profile1');
+            const select2 = document.getElementById('profile2');
+
+            profiles.forEach(profile => {
+                const option1 = document.createElement('option');
+                option1.value = profile.id;
+                option1.textContent = `${profile.name} (${profile.age})`;
+                select1.appendChild(option1);
+
+                const option2 = document.createElement('option');
+                option2.value = profile.id;
+                option2.textContent = `${profile.name} (${profile.age})`;
+                select2.appendChild(option2);
+            });
+        }
+
+        // Update compatibility
+        function updateCompatibility() {
+            const id1 = parseInt(document.getElementById('profile1').value);
+            const id2 = parseInt(document.getElementById('profile2').value);
+
+            if (!id1 || !id2 || id1 === id2) {
+                document.getElementById('compatibilityResult').classList.remove('active');
+                return;
+            }
+
+            const profile1 = profiles.find(p => p.id === id1);
+            const profile2 = profiles.find(p => p.id === id2);
+
+            let score = 50; // Base score
+            let reasons = [];
+
+            // Location match
+            if (profile1.location === profile2.location) {
+                score += 15;
+                reasons.push('✓ Same location');
+            } else {
+                reasons.push('○ Different locations');
+            }
+
+            // Education match
+            if (profile1.education === profile2.education) {
+                score += 12;
+                reasons.push('✓ Same education level');
+            }
+
+            // Profession similarity
+            if (profile1.profession.toLowerCase() === profile2.profession.toLowerCase()) {
+                score += 10;
+                reasons.push('✓ Same profession');
+            }
+
+            // Age compatibility
+            const ageDiff = Math.abs(profile1.age - profile2.age);
+            if (ageDiff <= 5) {
+                score += 13;
+                reasons.push('✓ Good age compatibility');
+            } else {
+                reasons.push(`○ Age difference: ${ageDiff} years`);
+            }
+
+            // Religion match
+            if (profile1.religion === profile2.religion) {
+                score += 10;
+                reasons.push('✓ Same religion');
+            } else {
+                reasons.push(`○ Different religions`);
+            }
+
+            score = Math.min(score, 100);
+
+            document.getElementById('compatibilityScore').textContent = score + '%';
+            document.getElementById('compatibilityReasons').innerHTML = reasons
+                .map(reason => `<div class="reason-item">🔹 ${reason}</div>`)
+                .join('');
+            document.getElementById('compatibilityResult').classList.add('active');
+        }
+
+        // Form submissions
+        function submitRegistration(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const religion = document.getElementById('religion').value;
+            const education = document.getElementById('education').value;
+            const profession = document.getElementById('profession').value;
+            const location = document.getElementById('location').value;
+
+            if (fullName && age && gender && religion && education && profession && location) {
+                const message = document.getElementById('registrationMessage');
+                message.className = 'message active success-message';
+                message.innerHTML = `
+                    <strong>✓ Success!</strong><br>
+                    Your profile has been registered successfully, ${fullName}!<br>
+                    We'll match you with compatible profiles soon. 💕
+                `;
+
+                document.getElementById('registrationForm').reset();
+                setTimeout(() => {
+                    closeModal('registerModal');
+                }, 3000);
+            }
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+
+            if (name && email && message) {
+                const msgDiv = document.querySelector('#contact .message');
+                msgDiv.className = 'message active success-message';
+                msgDiv.innerHTML = `
+                    <strong>✓ Thank You!</strong><br>
+                    Your message has been sent successfully, ${name}!<br>
+                    We'll get back to you soon at ${email}. 📧
+                `;
+
+                document.getElementById('contactForm').reset();
+                setTimeout(() => {
+                    msgDiv.classList.remove('active');
+                }, 5000);
+            }
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            const element = document.querySelector(sectionId);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Back to top button visibility
+        function setupScrollListener() {
+            const backToTop = document.querySelector('.back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const registerModal = document.getElementById('registerModal');
+            if (event.target === registerModal) {
+                closeModal('registerModal');
+            }
+        };
+    </script>
+</body>
+</html>
